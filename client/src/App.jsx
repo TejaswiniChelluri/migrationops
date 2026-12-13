@@ -1,27 +1,39 @@
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+import AppLayout from "./components/AppLayout";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import Projects from "./pages/Projects";
+import ProjectDetails from "./pages/ProjectDetails";
+import History from "./pages/History";
+
 function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-6">
-      <div className="bg-white shadow-lg rounded-2xl p-10 max-w-xl w-full text-center">
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
 
-        <div className="text-blue-600 text-4xl font-bold mb-4">
-          MigrationOps
-        </div>
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AppLayout />}>
+              <Route path="/" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/history" element={<History />} />
+              <Route
+                path="/projects/:projectId"
+                element={<ProjectDetails />}
+              />
+            </Route>
+          </Route>
 
-        <h1 className="text-2xl font-semibold mb-3">
-          Database Migration Management
-        </h1>
-
-        <p className="text-gray-500 mb-6">
-          Manage migration projects, monitor execution
-          and validate database records in one place.
-        </p>
-
-        <div className="bg-green-50 text-green-700 p-3 rounded-lg">
-          Frontend initialized successfully!
-        </div>
-
-      </div>
-    </div>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 

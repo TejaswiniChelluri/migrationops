@@ -30,3 +30,6 @@ Thumbs.db
 # Editor
 .vscode/
 
+
+# CodeZero local task files
+.code0/
